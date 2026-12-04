@@ -129,6 +129,17 @@ p { margin: 0 0 1em; }
 .mobile-nav { display: none; border-top: 1px solid var(--border); padding: 8px 0 14px; }
 .mobile-nav.open { display: block; }
 .mobile-nav a { display: flex; align-items: center; gap: 10px; padding: 10px 4px; color: var(--text); font-weight: 550; }
+.mn-actions { display: none; gap: 8px; padding: 6px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.mn-actions .btn { flex: 1; justify-content: center; }
+/* Phones and tablets: the header scrolls away with the page, and only the logo
+   and the 3-bar menu show; search and dark mode live inside the menu. */
+@media (max-width: 1179px) {
+  .site-header { position: relative; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+}
+@media (max-width: 719px) {
+  .header-actions > .search-trigger-mobile, .header-actions > [data-theme-toggle] { display: none; }
+  .mn-actions { display: flex; }
+}
 
 /* ------------------------------------------------------------------ Hero */
 .hero {

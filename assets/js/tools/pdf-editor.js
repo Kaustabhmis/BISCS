@@ -32,7 +32,8 @@
     { id: 'ellipse', label: 'Ellipse', icon: 'circle', key: 'o' },
     { id: 'line', label: 'Line', icon: 'minus', key: 'l' },
     { id: 'draw', label: 'Draw', icon: 'pencil', key: 'd' },
-    { id: 'check', label: 'Tick', icon: 'check', key: 'k' }
+    { id: 'check', label: 'Tick', icon: 'check', key: 'k' },
+    { id: 'rotate', label: 'Rotate', icon: 'rotate-cw', key: 'q' }
   ];
 
   var CSS = [
@@ -191,7 +192,7 @@
         for (var i = 1; i <= S.pdf.numPages; i++) jobs.push(S.pdf.getPage(i));
         return Promise.all(jobs);
       }).then(function (pages) {
-        S.pages = pages.map(function (p, i) { return { index: i, page: p, vp1: p.getViewport({ scale: 1 }) }; });
+        S.pages = pages.map(function (p, i) { return { index: i, page: p, rot: 0, vp1: p.getViewport({ scale: 1 }) }; });
         fitWidth();
         buildPages();
         buildThumbs();
@@ -212,7 +213,7 @@
       var tb = BT.h('div.pe-tools', { role: 'toolbar', 'aria-label': 'Editing tools' });
       top.appendChild(tb);
       var visibleTools = mode === 'sign'
-        ? ['select', 'sign', 'text', 'check', 'image', 'whiteout', 'draw']
+        ? ['select', 'sign', 'text', 'check', 'image', 'whiteout', 'draw', 'rotate']
         : TOOLS.map(function (t) { return t.id; });
       TOOLS.filter(function (t) { return visibleTools.indexOf(t.id) > -1; })
         .sort(function (a, b) { return visibleTools.indexOf(a.id) - visibleTools.indexOf(b.id); })
@@ -423,7 +424,7 @@
       renderQueue = renderQueue.then(function () {
         if (!p.visible && p.renderedZoom) return;
         var z = S.zoom, dpr = Math.min(window.devicePixelRatio || 1, 2);
-        return BT.renderPdfPage(p.page, z * dpr).then(function (r) {
+        return BT.renderPdfPage(p.page, z * dpr, (p.page.rotate + p.rot) % 360).then(function (r) {
           var ctx = p.canvas.getContext('2d');
           p.canvas.width = r.canvas.width;
           p.canvas.height = r.canvas.height;
@@ -451,6 +452,9 @@
         if (i >= S.pages.length || !S.pdf) return;
         var p = S.pages[i++];
         BT.renderPdfThumb(S.pdf, p.index + 1, 120).then(function (c) {
+          p.thumbCanvas = c;
+          c.style.transition = 'transform .2s';
+          c.style.transform = p.rot ? 'rotate(' + p.rot + 'deg)' : '';
           p.thumb.insertBefore(c, p.thumb.firstChild);
           setTimeout(next, 30);
         }).catch(function () {});
@@ -461,7 +465,9 @@
     function updateCurrentPage() {
       var top = el.scroll.scrollTop + el.scroll.clientHeight / 3, cur = 0;
       S.pages.forEach(function (p) { if (p.wrap.offsetTop <= top) cur = p.index; });
+      var changed = S.currentPage !== cur;
       S.currentPage = cur;
+      if (changed && S.rotating && el.props) renderProps();
       S.pages.forEach(function (p) { if (p.thumb) p.thumb.classList.toggle('current', p.index === cur); });
     }
 
@@ -549,6 +555,16 @@
     function setTool(id, silent) {
       if (id === 'image') { el.fileInput.click(); return; }
       if (id === 'sign') { openSignature(); return; }
+      if (id === 'rotate') {
+        S.tool = 'select';
+        el.pe.setAttribute('data-tool', 'select');
+        BT.$$('.pe-tool[data-t]', el.top).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === 'rotate' ? 'true' : 'false'); });
+        S.rotating = true;
+        select(null);
+        if (!silent) { S.tool = 'rotate'; hint(); S.tool = 'select'; }
+        return;
+      }
+      S.rotating = false;
       S.tool = id;
       el.pe.setAttribute('data-tool', id);
       BT.$$('.pe-tool[data-t]', el.top).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === id ? 'true' : 'false'); });
@@ -568,7 +584,8 @@
       whiteout: 'Drag over an area to cover it with a white box.',
       highlight: 'Drag over text to highlight it.',
       rect: 'Drag to draw a rectangle.', ellipse: 'Drag to draw an ellipse.', line: 'Drag to draw a line.',
-      draw: 'Draw freehand on the page.', check: 'Click to place a tick mark.'
+      draw: 'Draw freehand on the page.', check: 'Click to place a tick mark.',
+      rotate: 'Tap a page, then rotate it left or right, or rotate all pages at once.'
     };
     function hint() {
       if (S.hintEl) S.hintEl.remove();
@@ -604,6 +621,18 @@
       var kind = currentKind();
       var p = el.props;
       p.innerHTML = '';
+      if (S.rotating && !selected()) {
+        var ci = S.currentPage || 0, cur = S.pages[ci];
+        var rb = function (icon, text, label, fn) { return BT.h('button.btn.btn-sm', { type: 'button', 'aria-label': label, html: BT.icon(icon) + ' ' + text, onclick: fn }); };
+        p.appendChild(BT.h('strong', { text: 'Page ' + (ci + 1) + (cur && cur.rot ? ' (' + cur.rot + '\u00b0)' : '') }));
+        p.appendChild(rb('rotate-ccw', 'Left', 'Rotate this page left', function () { rotatePages([S.pages[S.currentPage || 0]], -90); }));
+        p.appendChild(rb('rotate-cw', 'Right', 'Rotate this page right', function () { rotatePages([S.pages[S.currentPage || 0]], 90); }));
+        p.appendChild(BT.h('strong', { text: 'All ' + S.pages.length + ' pages' }));
+        p.appendChild(rb('rotate-ccw', 'Left', 'Rotate all pages left', function () { rotatePages(S.pages, -90); }));
+        p.appendChild(rb('rotate-cw', 'Right', 'Rotate all pages right', function () { rotatePages(S.pages, 90); }));
+        p.appendChild(BT.h('span.pe-hint', { text: 'Tap a page to choose it.' }));
+        return;
+      }
       if (kind === 'image' && selected()) {
         var im = selected(), pg = pageOf(im);
         var pct = Math.round(im.w / pg.vp1.width * 100);
@@ -892,7 +921,7 @@
     }
 
     // ------------------------------------------------------- undo / redo
-    function snapshot() { return JSON.stringify(S.anns.map(strip)); }
+    function snapshot() { return JSON.stringify({ anns: S.anns.map(strip), rot: S.pages.map(function (p) { return p.rot; }) }); }
     function pushUndo() {
       S.undo.push(snapshot());
       if (S.undo.length > 100) S.undo.shift();
@@ -901,7 +930,14 @@
     }
     function restore(json) {
       S.anns.forEach(function (a) { if (a.node) a.node.remove(); });
-      S.anns = JSON.parse(json);
+      var st = JSON.parse(json);
+      if (!Array.isArray(st)) {
+        var rotChanged = false;
+        st.rot.forEach(function (r, i) { if (S.pages[i] && S.pages[i].rot !== r) { setPageRot(S.pages[i], r); rotChanged = true; } });
+        if (rotChanged) applyZoom();
+        st = st.anns;
+      }
+      S.anns = st;
       S.anns.forEach(renderAnn);
       select(null);
       markDirty();
@@ -912,7 +948,36 @@
       if (el.undoBtn) el.undoBtn.disabled = !S.undo.length;
       if (el.redoBtn) el.redoBtn.disabled = !S.redo.length;
     }
-    function markDirty() { S.dirty = S.anns.length > 0; }
+    function markDirty() { S.dirty = S.anns.length > 0 || S.pages.some(function (p) { return p.rot; }); }
+
+    // ------------------------------------------------------------ rotate
+    function setPageRot(p, r) {
+      p.rot = ((r % 360) + 360) % 360;
+      p.vp1 = p.page.getViewport({ scale: 1, rotation: (p.page.rotate + p.rot) % 360 });
+      p.renderedZoom = 0; p.rendering = 0;
+      if (p.textItems) p.tl.innerHTML = '';
+      if (p.thumbCanvas) p.thumbCanvas.style.transform = p.rot ? 'rotate(' + p.rot + 'deg)' : '';
+    }
+    /** Rotate pages by 90 degrees either way; items placed on them move with the page and stay upright. */
+    function rotatePages(list, delta) {
+      pushUndo();
+      list.forEach(function (p) {
+        var W = p.vp1.width, H = p.vp1.height;
+        function map(x, y) { return delta === 90 ? [H - y, x] : delta === -90 ? [y, W - x] : [W - x, H - y]; }
+        S.anns.forEach(function (a) {
+          if (a.page !== p.index) return;
+          if (a.pts) { a.pts = a.pts.map(function (pt) { return map(pt[0], pt[1]); }); return; }
+          var b = bbox(a), c = map(b.x + b.w / 2, b.y + b.h / 2);
+          a.x = c[0] - b.w / 2; a.y = c[1] - b.h / 2;
+        });
+        setPageRot(p, p.rot + delta);
+      });
+      select(null);
+      applyZoom();
+      if (S.tool === 'edittext') S.pages.forEach(function (p) { if (p.renderedZoom) loadTextLayer(p); });
+      markDirty();
+      renderProps();
+    }
 
     // ---------------------------------------------------------- pointer
     function viewPoint(e, p) {
@@ -926,6 +991,7 @@
       var tool = S.tool;
       if (S.pinching) return;
       var pt = viewPoint(e, p);
+      if (S.rotating) { S.currentPage = p.index; S.pages.forEach(function (q) { if (q.thumb) q.thumb.classList.toggle('current', q === p); }); renderProps(); return; }
       if (tool === 'select' || tool === 'edittext') { select(null); return; }
       e.preventDefault();
       if (tool === 'text' || tool === 'check') {
@@ -1347,7 +1413,8 @@
     // -------------------------------------------------------------- save
     function save() {
       if (S.editing) { var ed = findAnn(S.editing); if (ed) ed.node.blur(); }
-      if (!S.anns.length) { BT.toast('Add something to the PDF first: text, a signature, a shape…', 'error'); return; }
+      var anyRot = S.pages.some(function (p) { return p.rot; });
+      if (!S.anns.length && !anyRot) { BT.toast('Add something to the PDF first: text, a signature, a shape, or rotate a page.', 'error'); return; }
       var PDFLib = window.PDFLib;
       var rgb = PDFLib.rgb, degrees = PDFLib.degrees;
       var warned = false;
@@ -1440,7 +1507,12 @@
             }
           });
         });
-        return chain.then(function () { return doc.save(); });
+        return chain.then(function () {
+          S.pages.forEach(function (info, i) {
+            if (info.rot) pages[i].setRotation(degrees((pages[i].getRotation().angle + info.rot) % 360));
+          });
+          return doc.save();
+        });
       }).then(function (out) {
         BT.download(new Blob([out], { type: 'application/pdf' }), BT.baseName(S.fileName) + (mode === 'sign' ? '-signed.pdf' : '-edited.pdf'));
         S.dirty = false;

@@ -199,10 +199,16 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}${extraH
         <button class="search-trigger" data-search-open type="button">${icon('search')}<span>Search tools…</span><kbd>Ctrl K</kbd></button>
         <button class="icon-btn search-trigger-mobile" data-search-open type="button" aria-label="Search tools">${icon('search')}</button>
         <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle dark mode">${icon('moon')}</button>
-        <button class="icon-btn menu-btn" data-menu-toggle type="button" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>
+        <button class="icon-btn menu-btn" data-menu-toggle type="button" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false">${icon('menu')}</button>
       </div>
     </div>
-    <nav class="mobile-nav" aria-label="Categories">${mobileLinks}</nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menu">
+      <div class="mn-actions">
+        <button class="btn btn-sm" data-search-open type="button">${icon('search')} Search tools</button>
+        <button class="btn btn-sm" data-theme-toggle type="button">${icon('moon')} Dark mode</button>
+      </div>
+      ${mobileLinks}
+    </nav>
   </div>
 </header>
 <main id="main">
