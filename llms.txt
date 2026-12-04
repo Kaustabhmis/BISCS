@@ -123,6 +123,7 @@ Contact: info@biscsindia.com. Free to use, no sign-up. Guides explain how each t
 
 ## Generators & Utilities
 
+- [File Converter](https://biscsindia.com/tools/file-converter/): Convert PDF, Word, Excel, CSV, JSON, images, text, video and audio files: drop any file and pick a format. Guide: https://biscsindia.com/blog/free-online-file-converter-pdf-word-excel-jpg/
 - [Password Generator](https://biscsindia.com/tools/password-generator/): Strong, random passwords generated securely on your device. Guide: https://biscsindia.com/blog/generate-strong-random-password/
 - [Password Strength Checker](https://biscsindia.com/tools/password-strength-checker/): Check how strong a password is, without sending it anywhere. Guide: https://biscsindia.com/blog/check-password-strength-safely/
 - [QR Code Generator](https://biscsindia.com/tools/qr-code-generator/): QR codes for links, text, Wi-Fi, UPI payments and contacts. Guide: https://biscsindia.com/blog/create-qr-code-upi-wifi-link/
@@ -217,7 +218,7 @@ Contact: info@biscsindia.com. Free to use, no sign-up. Guides explain how each t
 
 ## Optional
 
-- [All guides](https://biscsindia.com/blog/): 172 how-to articles
+- [All guides](https://biscsindia.com/blog/): 173 how-to articles
 - [About](https://biscsindia.com/about/)
 - [Privacy Policy](https://biscsindia.com/privacy/)
 - [Full guide text for AI assistants](https://biscsindia.com/llms-full.txt)

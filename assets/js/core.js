@@ -243,7 +243,51 @@
     });
     dz.addEventListener('drop', function (ev) { take(ev.dataTransfer && ev.dataTransfer.files); });
     dz.input = input;
+    // A file handed over by the File Converter: load it into the first drop zone of this tool.
+    if (!handoffChecked && location.hash === '#from-converter') {
+      handoffChecked = true;
+      var tr = doc.getElementById('tool-root'), here = tr && tr.getAttribute('data-tool');
+      handoffTake().then(function (rec) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+        if (!rec || rec.tool !== here || Date.now() - rec.at > 15 * 60 * 1000 || !rec.files || !rec.files.length) return;
+        setTimeout(function () { if (dz.isConnected) take(rec.files); }, 0);
+      });
+    }
     return dz;
+  };
+
+  // ----------------------------------------------- File Converter hand-off
+  // Files stay on this device: they are kept in this browser's IndexedDB for
+  // the page change only, then deleted.
+  var handoffChecked = false;
+  function handoffDb() {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open('bt-handoff', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('f'); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function handoffTake() {
+    return handoffDb().then(function (db) {
+      return new Promise(function (res) {
+        var tx = db.transaction('f', 'readwrite'), st = tx.objectStore('f'), q = st.get('pending');
+        q.onsuccess = function () { st.delete('pending'); res(q.result || null); };
+        q.onerror = function () { res(null); };
+      });
+    }).catch(function () { return null; });
+  }
+  /** Open another tool with these files already loaded (same tab). */
+  BT.handoff = function (toolId, files) {
+    var go = function () { location.href = BASE + 'tools/' + toolId + '/#from-converter'; };
+    return handoffDb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction('f', 'readwrite');
+        tx.objectStore('f').put({ tool: toolId, files: files, at: Date.now() }, 'pending');
+        tx.oncomplete = res;
+        tx.onerror = function () { rej(tx.error); };
+      });
+    }).then(go, function () { BT.toast('Opening the tool. Please choose your file again there.'); setTimeout(go, 900); });
   };
 
   // --------------------------------------------------------- Lazy libs

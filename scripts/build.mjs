@@ -132,9 +132,10 @@ function layout({ base, title, description, canonical, body, scripts = '', activ
     ['ai', 'AI Photo'], ['social-video', 'YouTube'], ['video', 'Video'], ['office', 'Office'], ['seo', 'SEO']
   ];
   const navLinks = nav.map(([id, label]) =>
-    `<a href="${base}category/${id}/"${active === id ? ' aria-current="page"' : ''}>${label}</a>`).join('') +
+    `<a href="${base}category/${id}/"${active === id ? ' aria-current="page"' : ''}>${label}</a>`).join('')
+    .replace('PDF Tools</a>', `PDF Tools</a><a href="${base}tools/file-converter/"${active === 'convert' ? ' aria-current="page"' : ''}>Convert</a>`) +
     `<a href="${base}blog/"${active === 'blog' ? ' aria-current="page"' : ''}>Blog</a>`;
-  const mobileLinks = CATEGORIES.map((c) =>
+  const mobileLinks = `<a href="${base}tools/file-converter/"><span class="mi" style="background:#4f46e5;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff">${icon('arrow-left-right')}</span>File Converter</a>` + CATEGORIES.map((c) =>
     `<a href="${base}category/${c.id}/"><span class="mi" style="background:${c.color};width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff">${icon(c.icon)}</span>${esc(c.name)}</a>`).join('') +
     `<a href="${base}blog/"><span class="mi" style="background:#334155;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff">${icon('newspaper')}</span>Blog &amp; Guides</a>`;
   const footCols = [
@@ -406,6 +407,24 @@ function buildCategory(c) {
   }));
 }
 
+// ------------------------------------------------------ converter directory
+const CONVERTERS = [
+  ['PDF', [['pdf-to-jpg', 'PDF to JPG / PNG'], ['pdf-to-word', 'PDF to Word'], ['pdf-to-text', 'PDF to Text'], ['jpg-to-pdf', 'JPG to PDF'], ['word-to-pdf', 'Word to PDF'], ['text-to-pdf', 'Text to PDF'], ['scan-to-pdf', 'Camera scan to PDF'], ['grayscale-pdf', 'PDF to black & white']]],
+  ['Word, Excel & data', [['word-to-pdf', 'DOCX to PDF'], ['excel-csv-converter', 'Excel to CSV / JSON'], ['excel-csv-converter', 'CSV to Excel'], ['csv-to-json', 'CSV to JSON'], ['json-to-csv', 'JSON to CSV'], ['markdown-preview', 'Markdown to HTML']]],
+  ['Images', [['image-converter', 'JPG / PNG / WebP'], ['jpg-to-pdf', 'Image to PDF'], ['image-to-text', 'Image to Text (OCR)'], ['image-to-base64', 'Image to Base64'], ['favicon-generator', 'Image to ICO favicon'], ['photo-art-effects', 'Photo to sketch / cartoon']]],
+  ['Video & audio', [['video-converter', 'MP4 / WebM / MOV'], ['video-converter', 'Video to MP3'], ['video-to-gif', 'Video to GIF'], ['video-aspect-converter', 'Video to 9:16 / 1:1'], ['video-frame-grabber', 'Video to JPG frames'], ['text-to-speech', 'Text to speech']]],
+  ['Units & numbers', [['unit-converter', 'Unit converter'], ['number-to-words', 'Number to words'], ['number-base-converter', 'Binary / hex / decimal'], ['roman-numeral-converter', 'Roman numerals'], ['time-zone-converter', 'IST to world time'], ['timestamp-converter', 'Unix timestamp'], ['color-converter', 'HEX / RGB / HSL'], ['case-converter', 'Text case']]]
+];
+function converterDirectory(base) {
+  return `<section class="section" style="padding-top:8px"><div class="container"><h2>All converters</h2>
+<p class="muted">Every converter on ${esc(SITE.name)}, free and private. Each one runs in your browser.</p>
+${CONVERTERS.map(([title, list]) => `<h3 style="margin:22px 0 10px">${esc(title)}</h3><div class="chips">${list.map(([id, label]) => {
+    const t = TOOLS.find((x) => x.id === id);
+    return t ? `<a class="chip" href="${base}tools/${id}/"><span class="dot" style="background:${cat(t.cat).color}"></span>${esc(label)}</a>` : '';
+  }).join('')}</div>`).join('\n')}
+</div></section>`;
+}
+
 // --------------------------------------------------------------- tool page
 const HOWTO = {
   pdf: (t) => [`Click <strong>Choose PDF</strong> or drag your file into the box.`, `Adjust the options for ${esc(t.name.toLowerCase())}.`, `Press the main button and your new PDF downloads instantly.`],
@@ -429,7 +448,9 @@ const FAQ = (t, c) => [
 function buildTool(t) {
   const base = '../../';
   const c = cat(t.cat);
-  const related = toolsIn(t.cat).filter((o) => o.id !== t.id).slice(0, 6);
+  const related = t.id === 'file-converter'
+    ? ['pdf-to-jpg', 'jpg-to-pdf', 'pdf-to-word', 'word-to-pdf', 'image-converter', 'excel-csv-converter'].map((id) => TOOLS.find((x) => x.id === id)).filter(Boolean)
+    : toolsIn(t.cat).filter((o) => o.id !== t.id).slice(0, 6);
   const others = ['pdf-editor', 'merge-pdf', 'gst-calculator', 'image-compressor', 'word-counter', 'qr-code-generator']
     .filter((id) => id !== t.id && !related.find((r) => r.id === id)).slice(0, 4).map((id) => TOOLS.find((x) => x.id === id));
   const steps = t.how ? t.how.map(esc) : (HOWTO[t.cat] || HOWTO.default)(t);
@@ -464,6 +485,7 @@ function buildTool(t) {
     </aside>`}
   </div>
 </div>
+${t.id === 'file-converter' ? converterDirectory(base) : ''}
 <section class="howto">
   <div class="container">
     <div class="quick-answer" role="note" aria-label="Quick answer"><strong>${icon('zap')} Quick answer</strong><p>${esc(answer)}</p></div>
@@ -510,8 +532,8 @@ function buildTool(t) {
   ];
 
   write(`tools/${t.id}/index.html`, layout({
-    base, active: c.id, canonical: `/tools/${t.id}/`,
-    title: `${t.name}: Free Online ${c.short === 'PDF' ? 'PDF Tool' : 'Tool'} | ${SITE.name}`,
+    base, active: t.id === 'file-converter' ? 'convert' : c.id, canonical: `/tools/${t.id}/`,
+    title: t.id === 'file-converter' ? `Free File Converter: PDF, Word, Excel, JPG, PNG | ${SITE.name}` : `${t.name}: Free Online ${c.short === 'PDF' ? 'PDF Tool' : 'Tool'} | ${SITE.name}`,
     description: (t.desc.length > 95 ? `${t.desc} Free and private, with no uploads.` : `${t.desc} Free, fast and private: works in your browser with no uploads or sign-up.`),
     body, jsonld, keywords: kws,
     scripts: `<script src="${base}assets/js/tools/${fileFor(t)}.js?v=${SITE.version}" defer></script>`

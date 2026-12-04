@@ -330,6 +330,10 @@
       kw: 'passport size photo print sheet 4x6 visa' },
 
     // ------------------------------------------------------------ Utility (10)
+    { id: 'file-converter', name: 'File Converter', cat: 'utility', icon: 'arrow-left-right', file: 'converter',
+      desc: 'Convert PDF, Word, Excel, CSV, JSON, images, text, video and audio files: drop any file and pick a format.',
+      kw: 'file converter convert pdf to jpg word to pdf excel to csv jpg to png png to jpg webp docx xlsx json online converter all in one',
+      how: ['Choose or drop any file: PDF, Word, Excel, CSV, JSON, image, text, video or audio.', 'Pick the format you want under “Convert to”. Common conversions run instantly; bigger jobs open the right tool with your file already loaded.', 'Your converted file downloads straight away. Nothing is uploaded.'] },
     { id: 'password-generator', name: 'Password Generator', cat: 'utility', icon: 'key',
       desc: 'Strong, random passwords generated securely on your device.',
       kw: 'secure random password generator' },
