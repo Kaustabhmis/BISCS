@@ -2,6 +2,652 @@
 
 > Plain-text version of every guide on https://biscsindia.com, for AI assistants. Each tool runs in the browser; files are not uploaded.
 
+## Advance Tax Due Dates: Who Pays, How Much and How to Calculate
+
+URL: https://biscsindia.com/blog/advance-tax-due-dates-how-to-calculate/
+Tool: Income Tax Calculator (https://biscsindia.com/tools/income-tax-calculator/)
+
+Quick answer: You must pay advance tax if your tax for the year, after TDS, is ₹10,000 or more; resident senior citizens with no business income are exempt. Pay at least 15% by 15 June, 45% by 15 September, 75% by 15 December and 100% by 15 March, or the whole amount by 15 March if you use presumptive taxation under 44AD or 44ADA. Short or late payment attracts interest of roughly 1% a month.
+
+Advance tax simply means paying your income tax during the year, in instalments, instead of in one lump at the end. For most salaried people, TDS by the employer does this automatically. But if you earn freelance fees, rent, interest, capital gains or business income, you are expected to estimate your tax and pay it in four parts. The third instalment falls on 15 December, so now is a good moment to check where you stand.
+
+A note on the law: the Income-tax Act, 2025 took effect on 1 April 2026. It uses the term "tax year" instead of "previous year" and "assessment year", and renumbers sections, while the advance tax system continues. This guide uses the familiar 1961 section numbers (as most people still know them), such as 234B, 234C, 44AD and 44ADA. Due dates and rules can change by notification or Budget, so confirm the current year's position on incometax.gov.in.
+
+## Who has to pay advance tax?
+
+You must pay advance tax if your estimated tax liability for the year, after subtracting TDS and TCS, is **₹10,000 or more**.
+
+Common cases:
+
+- **Freelancers and consultants** whose clients deduct little or no TDS.
+- **Small business owners and shopkeepers.**
+- **Salaried people with large other income**, such as rent from a flat, FD interest beyond what the bank deducts TDS on, or capital gains from selling shares or mutual funds.
+- **Landlords** with rental income and no employer TDS.
+
+There is one notable exemption. A **resident senior citizen (60 or older) who has no income from business or profession** does not have to pay advance tax. Any balance can be paid as self-assessment tax before filing.
+
+## The four due dates
+
+| Due date | Cumulative amount to be paid |
+|---|---|
+| 15 June | At least 15% of your estimated tax |
+| 15 September | At least 45% |
+| 15 December | At least 75% |
+| 15 March | 100% |
+
+These are cumulative. If your yearly tax is ₹1,00,000, you should have paid ₹15,000 by 15 June, a total of ₹45,000 by 15 September, ₹75,000 by 15 December and the full ₹1,00,000 by 15 March.
+
+**Presumptive taxpayers** who declare income under 44AD (small businesses) or 44ADA (specified professionals such as doctors, lawyers, architects and consultants) can pay **100% by 15 March** in a single instalment.
+
+If a due date falls on a holiday, payment on the next working day is generally accepted, but do not rely on that without checking.
+
+## How to calculate your advance tax
+
+1. **Estimate your total income for the year.** Include salary, interest, rent after the standard 30% deduction on house property, freelance or business income, and any capital gains.
+2. **Work out the tax.** Use the [Income Tax Calculator](https://biscsindia.com/tools/income-tax-calculator/) for slab income. It applies the FY 2025-26 slabs, the standard deduction for salaried people, the 87A rebate and 4% cess, and compares the old and new regimes. Capital gains are taxed at special rates and need to be added separately.
+3. **Subtract TDS and TCS** already deducted or expected. Your Form 26AS and Annual Information Statement on the e-filing portal show TDS credited against your PAN so far.
+4. **Apply the percentages.** If the balance is ₹10,000 or more, pay the cumulative percentage due by the next date, minus what you have already paid.
+
+### A worked example
+
+Priya is a freelance designer who does not use the presumptive scheme. She expects ₹14,00,000 of professional income after expenses and ₹1,00,000 of FD interest, with ₹10,000 TDS deducted by the bank. Under the new regime, using FY 2025-26 slabs, her taxable income is ₹15,00,000. As she is not salaried, there is no standard deduction.
+
+- Slab tax: ₹20,000 (₹4–8 lakh at 5%) + ₹40,000 (₹8–12 lakh at 10%) + ₹45,000 (₹12–15 lakh at 15%) = ₹1,05,000
+- Add 4% cess: ₹1,09,200
+- Less TDS: ₹1,09,200 − ₹10,000 = **₹99,200** of advance tax
+
+Her instalments: ₹14,880 by 15 June, a total of ₹44,640 by 15 September, ₹74,400 by 15 December and ₹99,200 by 15 March.
+
+If she opted for 44ADA instead, she could pay the whole amount, computed on her presumptive income, by 15 March.
+
+Freelancers who issue invoices can keep income records tidy with the [Invoice Generator](https://biscsindia.com/tools/invoice-generator/), which makes it easier to estimate earnings mid-year.
+
+## What happens if you pay late or too little?
+
+Two interest charges apply, both at roughly **1% a month** (simple interest, with part of a month counted as a full month):
+
+- **Section 234C** applies when an instalment is short. Interest is charged on the shortfall, generally for three months for each of the first three instalments and one month for the March instalment. Small shortfalls in June and September are tolerated if you have paid at least 12% and 36% respectively.
+- **Section 234B** applies if you have paid less than 90% of your assessed tax by 31 March. Interest runs from 1 April until you pay the balance, usually when you file your return.
+
+The amounts are not usually huge for small shortfalls, but they add up, and they are avoidable. If your income turns out higher than expected, for example after a big project or a share sale, increase the next instalment.
+
+## How to pay advance tax online
+
+1. Go to incometax.gov.in and choose **e-Pay Tax**. You can log in or use the option that only needs your PAN and mobile OTP.
+2. Select **Income Tax** and generate **Challan No. ITNS 280**.
+3. Choose the correct **tax year** and the type of payment as **Advance Tax**.
+4. Enter the amount and pay through net banking, debit card, UPI or another listed mode.
+5. Download the challan receipt. Note the BSR code, challan serial number and date, which you will need when filing your return.
+
+Double-check your PAN before paying. A wrong PAN means the credit goes to someone else, which is tedious to correct. The [PAN and IFSC Validator](https://biscsindia.com/tools/pan-ifsc-validator/) can confirm the format at a glance.
+
+## Practical tips
+
+- **Set calendar reminders** a week before each due date.
+- **Review your estimate each quarter**, especially if your income is uneven.
+- **Keep a running sheet** of income received, TDS deducted and tax paid. If your bank gives statements in Excel, the [Excel and CSV Converter](https://biscsindia.com/tools/excel-csv-converter/) helps you pull the data into one file.
+- **Save every challan** in a single folder for return filing.
+- **Do not overpay massively.** Excess tax is refunded after you file, but it can take time.
+
+Advance tax is less complicated than it sounds: estimate, subtract TDS, pay in four parts. These calculations are estimates for planning and are not tax advice. If you have capital gains, multiple income sources or business income with audit requirements, a chartered accountant can help you get the figures right.
+
+Q: I am salaried. Do I need to pay advance tax?
+A: Usually not on salary, because your employer deducts TDS. You may need to pay if you have significant other income, such as FD interest, rent, capital gains or freelance fees, and the tax on it, after TDS, is ₹10,000 or more for the year. Check your expected total tax with the Income Tax Calculator.
+
+Q: What if I realise in December that I have not paid anything?
+A: Pay what is due as soon as you can. Interest under Section 234C, as most people still know it, is roughly 1% a month on the shortfall for each missed instalment, so paying now limits the cost. Paying at least 90% of your tax by 31 March also helps you avoid interest under 234B.
+
+Q: Are senior citizens exempt from advance tax?
+A: A resident individual aged 60 or more who has no income from business or profession does not need to pay advance tax. Any tax still due can be paid as self-assessment tax before filing the return. If a senior citizen runs a business or practice, advance tax applies as normal.
+
+Q: How do freelancers under 44ADA pay advance tax?
+A: People who opt for presumptive taxation under 44AD or 44ADA can pay their entire advance tax in one instalment by 15 March. Paying earlier is allowed. If you do not use the presumptive scheme, the regular four-instalment schedule applies.
+
+Q: Which challan is used to pay advance tax online?
+A: Use the e-Pay Tax service on incometax.gov.in, which generates Challan No. ITNS 280 for income tax. Choose the correct tax year and the type of payment as Advance Tax. Keep the challan receipt, because you will need its details when you file your return.
+
+## Make a PDF Under 100 KB or 200 KB for Admission and Job Applications
+
+URL: https://biscsindia.com/blog/make-pdf-under-100kb-200kb-online-application/
+Tool: Compress PDF (https://biscsindia.com/tools/compress-pdf/)
+
+Quick answer: To get a document under 100 or 200 KB, scan it in grayscale at a moderate quality, remove extra pages, then compress the PDF and check the text is still readable. If one combined file is too big, upload each document separately. BISCS India's free PDF tools scan, merge, rotate and compress in your browser without uploading your certificates.
+
+From April to August, students and job seekers across India upload the same set of documents again and again: Class 10 and 12 mark sheets, degree certificates, Aadhaar or other ID proof, caste, income and domicile certificates, and passport photos. College admission portals, the National Scholarship Portal (NSP), state scholarship sites and recruitment portals each set a file size limit, commonly 100 KB, 200 KB, 500 KB or 1 MB per document.
+
+The reliable approach is simple: **scan cleanly, keep only the pages you need, then compress and check readability**. The free [Compress PDF](https://biscsindia.com/tools/compress-pdf/) tool from BISCS India does the last step in your browser, alongside tools for scanning, merging and rotating.
+
+## Check what each portal wants first
+
+Before scanning anything, open the instructions on the portal you are applying to and note for each upload slot:
+
+- **Format**: PDF, JPG, or either
+- **Maximum size**, and sometimes a minimum
+- **Whether pages must be combined** (for example all semester mark sheets in one PDF) or uploaded separately
+- **Whether documents must be self-attested** before scanning
+
+Limits vary between universities, scholarship schemes and recruiting bodies, and they can change between years, so treat the portal's own instructions as final.
+
+## Typical targets and what to expect
+
+| Document | Common limit | Realistic approach |
+|---|---|---|
+| Single-page certificate (caste, income, domicile) | 100–200 KB | One page, Gray scan, Strong compression |
+| Mark sheet (one page) | 100–200 KB | Gray scan; colour only if the portal insists |
+| Aadhaar or ID proof (front and back) | 100–300 KB | Both sides on one A4 page, or two pages merged |
+| All mark sheets in one file | 500 KB–1 MB | Merge, then Strong compression |
+| Degree certificate with colour seal | 200–500 KB | Colour scan at moderate quality |
+
+## Step 1: Scan each document with your phone
+
+1. Open [Scan to PDF](https://biscsindia.com/tools/scan-to-pdf/) on your phone and tap **Scan with camera**.
+2. Place the document on a dark, plain surface in good daylight, with all four corners visible.
+3. Capture the page, then check the detected corners and drag them if the edges are off.
+4. Choose the **Gray** filter for most certificates and mark sheets. It keeps text sharp and makes files much smaller than colour. Use **Original** only if the colour seal or photo matters.
+5. Set the page size to **A4** and pick a moderate **JPEG quality**.
+6. Give the file a clear name and save it.
+
+If you already have photos of your documents in the gallery, use **Upload photos** in the same tool, or convert them with [Images to PDF](https://biscsindia.com/tools/jpg-to-pdf/).
+
+## Step 2: Fix sideways pages and combine where required
+
+Phone scans often come out sideways, especially landscape certificates. Open [Rotate PDF](https://biscsindia.com/tools/rotate-pdf/), turn the affected pages, and download.
+
+If the portal asks for several documents in one file, for example all semester mark sheets, open [Merge PDF](https://biscsindia.com/tools/merge-pdf/), add the files in the order the portal lists them, and merge. Keep each original separately too, in case another portal wants them individually.
+
+## Step 3: Compress to the limit
+
+1. Open [Compress PDF](https://biscsindia.com/tools/compress-pdf/) and choose your file.
+2. For scans, start with **Strong**, which turns each page into a 150 DPI image at reduced JPEG quality. **Basic** is lossless and works best on digital PDFs, such as a certificate downloaded from DigiLocker or a university site.
+3. Compare the original and compressed sizes on the result screen.
+4. If it is still over the limit, try **Extreme** (100 DPI at lower quality).
+5. Open the result and zoom in on the smallest text, such as roll numbers and marks.
+
+## Step 4: Check that it is still readable
+
+A file that fits the limit but cannot be read can get your application put on hold during verification. Check that:
+
+- Your name, father's or mother's name and date of birth are clear
+- Roll numbers, registration numbers and marks are legible
+- Certificate numbers, dates of issue and the issuing authority's seal are visible
+- The self-attestation signature, if required, can be seen
+
+## When compression makes the text unreadable
+
+If Extreme gets you under 100 KB but the marks turn into a blur, change the input rather than squeezing harder:
+
+1. **Rescan in Gray** if you used colour. Grayscale alone often halves the size.
+2. **Lower the JPEG quality slightly** in Scan to PDF instead of using Extreme compression afterwards. A clean grayscale scan at moderate quality usually reads better than a colour scan crushed later.
+3. **Crop out blank margins** by adjusting the corners closely around the page.
+4. **Remove pages the portal does not need**, such as blank backs or instruction pages.
+5. **Split into separate files.** If a combined PDF of four mark sheets cannot fit in 200 KB without blurring, upload each mark sheet in its own slot, or ask the institution whether a larger file is allowed.
+
+## Converting between JPG and PDF
+
+Some portals want a certificate as a JPG rather than a PDF. Use [PDF to Images](https://biscsindia.com/tools/pdf-to-jpg/) to turn a page into an image, then reduce it to the KB limit with [Compress Image](https://biscsindia.com/tools/image-compressor/). Going the other way, [Images to PDF](https://biscsindia.com/tools/jpg-to-pdf/) turns photos into an A4 PDF. For other formats, the [File Converter](https://biscsindia.com/tools/file-converter/) helps.
+
+## Naming and organising your files
+
+Keep one folder for the season with every document in two versions: the original scan and the compressed upload copy. Use short names without spaces, such as:
+
+- `class10_marksheet.pdf`
+- `class12_marksheet.pdf`
+- `caste_certificate.pdf`
+- `income_certificate_2026.pdf`
+- `aadhaar_front_back.pdf`
+
+Income certificates often have a validity period, so check the date of issue before reusing last year's copy for a scholarship.
+
+## Common mistakes
+
+- Uploading a colour scan of a black-and-white certificate and fighting the size limit
+- Merging everything into one file when the portal wanted separate uploads
+- Sending a sideways or upside-down page
+- Compressing a file that was already compressed, which only lowers quality further
+- Forgetting the back side of Aadhaar or a two-sided mark sheet
+- Not opening the final file before uploading
+
+With a clean scan in grayscale and the right compression level, most single-page certificates fit comfortably under 200 KB and stay readable, which is what the verifying officer needs.
+
+Q: How do I compress a PDF to under 100 KB?
+A: For a one-page scan, use Strong compression first and try Extreme if needed. If it is still too big, rescan the page in Gray with a lower JPEG quality and compress again. Multi-page files rarely fit under 100 KB, so upload each page or certificate as its own file if the portal allows it.
+
+Q: The compressed PDF is blurry and the marks cannot be read. What now?
+A: Go back to the original scan and try a gentler route: scan in Gray instead of colour, keep the page size at A4, and use Strong rather than Extreme. Grayscale saves a lot of space while keeping text sharp. If the size limit still forces blurry text, split the document and upload pages separately.
+
+Q: Should I upload certificates as JPG or PDF?
+A: Use whatever format the portal names for that slot. Many admission and scholarship portals ask for PDF; some ask for JPG. You can convert photos to PDF with Images to PDF, and turn a PDF page into a JPG with PDF to Images.
+
+Q: Are my documents uploaded when I compress them on BISCS India?
+A: No. Scanning, merging, rotating and compressing all run inside your browser on your own phone or computer. Your mark sheets, Aadhaar, caste or income certificates are not sent to any server, which matters for documents carrying personal details.
+
+Q: How should I name files for an online application?
+A: Use short, clear names without spaces or special characters, such as class12_marksheet.pdf or income_certificate.pdf. Some portals reject long names or names with symbols. If the portal specifies a naming pattern, follow it exactly.
+
+## Exam Form Photo and Signature Size: Resize to the Exact KB and Pixels
+
+URL: https://biscsindia.com/blog/exam-form-photo-signature-size-resize-kb/
+Tool: Resize Image (https://biscsindia.com/tools/image-resizer/)
+
+Quick answer: Online exam forms usually want a recent JPG photo of roughly 20–50 KB and a signature of roughly 10–20 KB, sometimes at fixed pixel sizes. The exact limits differ between exams and change every year, so read the official notification first, then resize to the stated pixels and compress to the stated KB range. BISCS India's free tools do both in your browser without uploading your files.
+
+Most Indian exam portals ask for two small images: a recent photograph and your signature, each within a fixed range of kilobytes and sometimes at fixed pixel dimensions. Some also want a left thumb impression or a handwritten declaration. If any file is outside the limits, the portal simply refuses it, often on the last day when everyone is uploading at once.
+
+The fix is a two-step routine: **resize to the right pixels, then compress to the right KB**. The free [Resize Image](https://biscsindia.com/tools/image-resizer/) and [Compress Image](https://biscsindia.com/tools/image-compressor/) tools from BISCS India do both in your browser, so your photo and signature are never uploaded to any server.
+
+## Read the notification before you touch the photo
+
+Size rules are not shared across exams. SSC, UPSC, IBPS and SBI bank exams, railway RRB recruitment, NEET, JEE and the various state public service commissions each publish their own specifications, and they revise them from one cycle to the next. A size that worked for last year's form may be rejected this year.
+
+Before you start, open the official notification or the portal's upload instructions and write down, for each document:
+
+- The **file format** (almost always JPG or JPEG)
+- The **minimum and maximum size in KB**
+- The **pixel dimensions** or **size in centimetres**, if given
+- Any **background, date or name** requirement for the photo
+- Whether a **thumb impression** or **handwritten declaration** is required
+
+## Typical ranges seen on Indian exam forms
+
+The table below shows ranges that come up often. It is only a guide to what to expect. Your exam's official notification always takes priority.
+
+| Upload | Typical size range | Typical dimensions | Format |
+|---|---|---|---|
+| Photograph | 20–50 KB (some forms allow up to 100–200 KB) | Around 200 × 230 px, or 3.5 × 4.5 cm | JPG |
+| Signature | 10–20 KB (some allow up to 30–50 KB) | Around 140 × 60 px, or a wide strip | JPG |
+| Left thumb impression | 20–50 KB | Around 240 × 240 px | JPG |
+| Handwritten declaration | 50–100 KB | Around 800 × 400 px | JPG |
+
+If your form gives centimetres instead of pixels, a 3.5 × 4.5 cm photo works out to about 276 × 354 px at 200 DPI or 413 × 531 px at 300 DPI. When a form gives both, follow the pixels.
+
+## What the photo itself must look like
+
+Getting the KB right is pointless if the photo is rejected on appearance. Most notifications ask for:
+
+- **A recent colour photo**, usually taken within the last few months, matching how you look on exam day
+- **A plain white or light background**, without shadows, patterns or other people
+- **Your face straight to the camera**, eyes open, both ears ideally visible, with no cap or dark glasses (spectacles are usually fine if there is no glare)
+- **Your face filling most of the frame**, roughly 70–80% in many forms
+- **Your name and the date printed below the face**, but only when the notification asks for it
+
+If your background is a coloured wall, the [AI Passport Photo](https://biscsindia.com/tools/ai-passport-photo/) tool can replace it with white. For a standard 35 × 45 mm print-ready photo, use the [Passport Photo Maker](https://biscsindia.com/tools/passport-photo-maker/).
+
+## Step-by-step: photo to the exact size
+
+1. Take a fresh photo in daylight against a white wall, with the phone at eye level. Use the original camera file, not a WhatsApp-forwarded copy.
+2. Open [Crop Image](https://biscsindia.com/tools/image-cropper/) and crop from the top of the head to just below the shoulders, keeping the face centred.
+3. Open [Resize Image](https://biscsindia.com/tools/image-resizer/), choose **By pixels**, and enter the width and height from the notification. Use **Crop to fill** so the face is not stretched.
+4. Check the preview to make sure the chin and top of the head are not trimmed.
+5. Open [Compress Image](https://biscsindia.com/tools/image-compressor/), choose **Target size** and enter the maximum KB, a little below the limit (for example 45 KB for a 50 KB limit).
+6. Confirm the final file is JPG and that the size sits between the minimum and maximum. If the portal wants a PNG or WebP converted, use the [Convert Image](https://biscsindia.com/tools/image-converter/).
+
+## Step-by-step: signature, thumb and declaration
+
+1. Sign with a black or dark blue pen on plain white paper. Sign the way you will sign on exam day, and in running hand if capital letters are not allowed.
+2. Photograph it in good light from directly above, with no shadow from your hand or phone.
+3. Crop tightly around the signature so it fills the frame, with only a small white margin.
+4. Resize to the required pixels, then compress to the KB range. Signatures are simple images, so they usually reach 10–20 KB easily.
+
+For a **thumb impression**, press your left thumb on an ink pad and then on white paper, then follow the same steps. For a **handwritten declaration**, copy the exact text from the notification in your own handwriting, in English if required, and sign below it.
+
+If a portal accepts a digital signature image, the [Signature Maker](https://biscsindia.com/tools/signature-maker/) can create a clean one, but many exams insist on a scanned handwritten signature, so check first.
+
+## Phone-only workflow
+
+You do not need a computer or a cyber cafe. On your phone:
+
+1. Take the photo and photograph the signature with the normal camera app.
+2. Open the BISCS India tools in Chrome or any modern browser.
+3. Crop, resize and compress each image as above, and download each file. Rename them clearly, such as `photo_ssc.jpg` and `sign_ssc.jpg`.
+4. Open the exam portal in the same browser and upload from your Downloads folder.
+
+Everything is processed on the phone itself, which also helps when the network is slow during peak form-filling days.
+
+## Common rejection reasons
+
+- File is over the maximum KB, or **under the minimum**, which many people forget
+- Wrong format, such as PNG or HEIC instead of JPG
+- Photo is old, blurred, too dark, or taken with a selfie filter
+- Coloured or cluttered background, or a shadow behind the head
+- Face too small, cropped at the chin, or tilted
+- Signature in capital letters when the rules forbid it, or written on lined paper
+- Photo uploaded in the signature slot, or the other way round
+- Name and date missing when the notification required them
+
+## Last checks before you submit
+
+Open each final file and zoom in. The face should be sharp and the signature readable. Look at the preview on the portal after uploading, because some portals squash images to fit their box. Save your final photo and signature in a folder, since you may need the same files for the admit card or document verification. And once more: if anything here differs from your exam's official notification, follow the notification.
+
+Q: What is the correct photo size for SSC, UPSC or bank exam forms?
+A: There is no single correct size. Each recruiting body sets its own pixel dimensions, file format and minimum and maximum KB, and these can change from one notification to the next. A JPG of around 20–50 KB is common, but always use the exact numbers printed in the current official notification or on the portal's upload page.
+
+Q: My photo is under the minimum KB limit. How do I make it bigger?
+A: Do not stretch a small photo. Start again from the original camera photo, resize it to the required pixels, then compress with a higher quality setting or a larger target size. That raises the KB without making the picture blurry. If the minimum is still not reached, the pixel size you chose may be smaller than the form expects.
+
+Q: How do I convert centimetres such as 3.5 × 4.5 cm into pixels?
+A: Multiply the size in inches by the DPI. At 200 DPI, 3.5 × 4.5 cm is roughly 276 × 354 pixels; at 300 DPI it is roughly 413 × 531 pixels. Some forms state both centimetres and pixels, in which case follow the pixel figure, because that is what the portal actually checks.
+
+Q: Why was my signature rejected even though the size was correct?
+A: Common reasons are signing in capital letters when the form forbids it, a signature that is too faint or tiny inside a large white area, a photo of a signature on lined or coloured paper, or uploading the signature in the photo slot. Sign in dark ink on plain white paper, crop tightly and check the preview on the portal.
+
+Q: Can I do all of this on my phone?
+A: Yes. The crop, resize and compress tools run in your phone's browser, so you can photograph your face and signature, crop, resize to the required pixels, compress to the KB range and download straight to your gallery or files, ready to upload to the exam portal.
+
+## Monthly GST Checklist: Return Due Dates and Tasks for Small Businesses
+
+URL: https://biscsindia.com/blog/gst-return-due-dates-monthly-checklist/
+Tool: GST Due Date Calendar (https://biscsindia.com/tools/gst-due-date-calendar/)
+
+Quick answer: Monthly filers file GSTR-1 by the 11th and GSTR-3B by the 20th; QRMP filers use IFF by the 13th and PMT-06 by the 25th in the first two months of a quarter, then GSTR-1 by the 13th and GSTR-3B by the 22nd or 24th after the quarter. Composition taxpayers pay through CMP-08 by the 18th after each quarter. Reconcile purchases with GSTR-2B before filing, and check gst.gov.in for any extension.
+
+GST compliance for a small business is mostly a monthly routine. If you file monthly, **GSTR-1 is due by the 11th and GSTR-3B by the 20th** of the following month. Under the quarterly QRMP scheme, you upload B2B invoices through the optional **IFF by the 13th** and pay tax through **PMT-06 by the 25th** for the first two months of each quarter, then file **GSTR-1 by the 13th** and **GSTR-3B by the 22nd or 24th** after the quarter, depending on your state. Composition taxpayers pay through **CMP-08 by the 18th** after each quarter.
+
+These are standard dates and can be extended by notification. The free [GST Due Date Calendar](https://biscsindia.com/tools/gst-due-date-calendar/) builds your whole year's schedule and exports it as calendar reminders, and the checklist below covers the work that goes around each date.
+
+## The monthly GST calendar at a glance
+
+| Date | Monthly filer | QRMP filer | Composition taxpayer |
+|---|---|---|---|
+| 11th | GSTR-1 for last month | – | – |
+| 13th | – | IFF (months 1 and 2, optional); GSTR-1 after the quarter | – |
+| 14th | GSTR-2B usually available | GSTR-2B usually available | – |
+| 18th | – | – | CMP-08 after the quarter |
+| 20th | GSTR-3B and tax payment | – | – |
+| 22nd or 24th | – | GSTR-3B after the quarter | – |
+| 25th | – | PMT-06 (months 1 and 2) | – |
+
+Annual dates sit on top of this: **GSTR-4 by 30 April** for composition taxpayers, and **GSTR-9 and GSTR-9C by 31 December** after the financial year for regular taxpayers, subject to turnover thresholds. As the calendar tool notes, GSTR-9 is optional where aggregate turnover is up to ₹2 crore, and GSTR-9C applies where it exceeds ₹5 crore. These thresholds have been revised before, so confirm them for the year you are filing.
+
+## Week 1: close last month's books (1st to 10th)
+
+1. **Collect every sales invoice** for last month, including credit and debit notes. Check that invoice numbers run in sequence with no gaps or duplicates.
+2. **Check customer GSTINs** on B2B invoices with the [GSTIN Validator](https://biscsindia.com/tools/gstin-validator/). A wrong GSTIN means your customer cannot claim credit.
+3. **Confirm HSN or SAC codes** on your invoices. The [HSN & SAC Code Finder](https://biscsindia.com/tools/hsn-code-finder/) helps when you add a new product or service.
+4. **Separate B2B and B2C sales**, and inter-state from intra-state, since GSTR-1 reports them in different tables.
+5. **Gather purchase bills** and expense invoices on which you plan to claim input tax credit.
+
+## Week 2: report your sales (11th to 13th)
+
+- **Monthly filers:** file GSTR-1 by the 11th.
+- **QRMP filers:** in the first two months of a quarter, upload B2B invoices through IFF by the 13th so your customers get their credit on time. In the month after the quarter, file the quarterly GSTR-1 by the 13th.
+
+Filing GSTR-1 on time matters even if your tax return is due later, because your customers' input tax credit depends on it.
+
+## Week 3: reconcile and pay (14th to 20th)
+
+1. **Download GSTR-2B** from the GST portal once it is generated, usually on the 14th.
+2. **Match it against your purchase register**: invoice number, supplier GSTIN, taxable value and tax. Use the Invoice Management System on the portal, where available, to accept, reject or keep pending supplier invoices.
+3. **Follow up with suppliers** whose invoices are missing from GSTR-2B. Do not claim credit for them until they appear.
+4. **Work out the net tax**: output tax minus eligible credit. The [GST Calculator](https://biscsindia.com/tools/gst-calculator/) is handy for checking individual invoice amounts.
+5. **Monthly filers:** pay and file GSTR-3B by the 20th.
+6. **Composition taxpayers:** in the month after a quarter, pay through CMP-08 by the 18th.
+
+If you keep your purchase register in a spreadsheet, the [Excel & CSV Converter](https://biscsindia.com/tools/excel-csv-converter/) helps when you need to move data between formats for reconciliation.
+
+## Week 4: QRMP payments and quarter-end returns (22nd to 25th)
+
+- **QRMP filers, months 1 and 2:** pay tax through PMT-06 by the 25th. QRMP means quarterly returns, not quarterly payment.
+- **QRMP filers, month after the quarter:** file GSTR-3B by the 22nd if your state is in Category I (such as Maharashtra, Gujarat, Karnataka, Kerala, Tamil Nadu and Telangana) or by the 24th if it is in Category II (such as Delhi, Uttar Pradesh and West Bengal).
+
+## Late fee and interest, in plain terms
+
+Two different charges apply when you are late:
+
+- **Late fee** is charged per day for filing a return late, even a nil return. It is lower for nil returns and is subject to a cap. It cannot be paid using input tax credit.
+- **Interest** is charged on tax paid late, generally at **18% per year** for the days of delay on the amount paid in cash.
+
+A quick example: if ₹1,50,000 of tax is paid 15 days late, interest is roughly ₹1,50,000 × 18% × 15 ÷ 365, which is about ₹1,110. Small delays add up across the year, and repeated non-filing can also block e-way bills or lead to notices. Check the current late fee amounts on the GST portal, as they are set by notification.
+
+## Invoice discipline that makes every month easier
+
+- **Raise a proper tax invoice for every sale**, with your GSTIN, the customer's GSTIN for B2B, HSN or SAC code, place of supply, taxable value and the tax split. The free [GST Invoice Generator](https://biscsindia.com/tools/invoice-generator/) produces GST invoices with these fields.
+- **Use one invoice series per financial year**, and do not reuse numbers after cancelling.
+- **Record credit notes in the month they are issued**, not when you remember them.
+- **Enter purchase bills weekly**, not on the 19th.
+- **Keep digital copies** of every invoice and bill in one folder per month.
+
+## Set up reminders once a year
+
+1. Open the [GST Due Date Calendar](https://biscsindia.com/tools/gst-due-date-calendar/) and choose the financial year.
+2. Pick your filing type: Monthly, QRMP or Composition.
+3. For QRMP, select your state so the correct GSTR-3B date is used.
+4. Tick extras such as GSTR-9/9C if they apply.
+5. Download the .ics file and import it into Google Calendar, Outlook or Apple Calendar, with a reminder two days before each date.
+
+Repeat this whenever you change filing type, for example when moving from QRMP to monthly after crossing the ₹5 crore turnover limit.
+
+## Important caution
+
+The dates in this checklist are the standard due dates under the regular GST rules. The government frequently extends them by notification, sometimes only for particular states, and a date falling on a Sunday or holiday does not move unless notified. This article is general information, not legal or tax advice. Always confirm current deadlines, late fees and interest on the official GST portal (gst.gov.in), and work with a GST practitioner if you are unsure about your obligations.
+
+Q: What GST returns does a small business file every month?
+A: A regular monthly filer files GSTR-1 by the 11th and GSTR-3B by the 20th of the next month. A QRMP filer files the optional IFF by the 13th and pays tax through PMT-06 by the 25th for the first two months of a quarter, then files GSTR-1 and GSTR-3B after the quarter. Composition taxpayers have no monthly return.
+
+Q: How is interest calculated on late GST payment?
+A: Interest on tax paid late is generally charged at 18% per year for the days of delay, on the portion paid in cash. For example, ₹1,00,000 paid 10 days late attracts about ₹493 in interest (₹1,00,000 × 18% × 10 ÷ 365). Check the current rules on the GST portal or with your practitioner.
+
+Q: Is the late fee charged even if I have no sales in a month?
+A: Yes. A late fee generally applies to a late return even when it is a nil return, though the daily fee for nil returns is lower and fees are capped. Filing nil returns on time is the easiest way to avoid this. The exact amounts are set by notification and can change.
+
+Q: Why should I reconcile purchases with GSTR-2B before filing GSTR-3B?
+A: GSTR-2B shows the input tax credit available to you from your suppliers' filed GSTR-1 or IFF. Claiming credit in GSTR-3B for invoices that are not in GSTR-2B can lead to mismatches, notices and reversal with interest. Matching your purchase register against GSTR-2B every month keeps your claim accurate.
+
+Q: Can GST due dates change?
+A: Yes. The government often extends due dates by notification, sometimes only for certain states or taxpayer groups, and dates falling on a Sunday or holiday are not shifted automatically. Always confirm the current deadline on gst.gov.in a few days before it falls due.
+
+## ITR Filing Checklist: Documents, Due Date and Which Form to Use
+
+URL: https://biscsindia.com/blog/itr-filing-checklist-documents-due-date/
+Tool: Income Tax Calculator (https://biscsindia.com/tools/income-tax-calculator/)
+
+Quick answer: For most individuals who do not need an audit, the income tax return is due by 31 July after the end of the financial year. Collect Form 16, your AIS, TIS and Form 26AS, interest certificates, capital gains statements and rent receipts, choose the right form (usually ITR-1 to ITR-4), and e-verify within 30 days of filing. A belated or revised return can generally be filed by 31 December, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 otherwise.
+
+Every summer, millions of people in India sit down to file their income tax return, and most of the effort goes into finding the right papers. Once your documents are in one place, the filing itself is usually quick, especially if your income is mainly salary. This checklist covers what to gather, which form to use, the key dates and a few practical tips for handling the PDFs.
+
+First, a note on the law. The Income-tax Act, 2025 took effect on 1 April 2026. It replaces "previous year" and "assessment year" with a single "tax year" and renumbers sections, while keeping the main deductions and the overall filing process. This guide uses the familiar 1961 section numbers (as most people still know them). Form names, due dates and fees can change by notification or Budget, so confirm the current year's details on incometax.gov.in before filing.
+
+## Documents to gather
+
+| Document | Where to get it | Why you need it |
+|---|---|---|
+| Form 16 | Your employer, usually by mid-June | Salary, exemptions claimed and TDS |
+| Annual Information Statement (AIS) | e-filing portal | Interest, dividends, share sales, high-value transactions |
+| Taxpayer Information Summary (TIS) | e-filing portal | Summary of the AIS, used for pre-filling |
+| Form 26AS | e-filing portal | TDS, TCS and tax paid against your PAN |
+| Interest certificates | Banks and post office | Savings and FD interest, TDS on interest |
+| Capital gains statements | Broker and mutual fund registrar | Gains from selling shares and funds |
+| Rent receipts and agreement | Your landlord | HRA claim under the old regime |
+| Investment and insurance proofs | Banks, insurers, fund houses | 80C, 80D and NPS deductions |
+| Home loan certificate | Your lender | Interest and principal break-up |
+| Advance and self-assessment tax challans | Your bank or portal | Credit for tax you have paid |
+
+Also keep your PAN, Aadhaar (linked to PAN), and the bank account you want any refund paid into. That account must be pre-validated on the portal.
+
+If you missed submitting rent receipts to your employer, you can still claim HRA in your return if you choose the old regime. The [Rent Receipt Generator](https://biscsindia.com/tools/rent-receipt-generator/) helps you prepare a full year's set, and the [HRA Exemption Calculator](https://biscsindia.com/tools/hra-calculator/) shows how much is exempt.
+
+## Check the AIS before you start
+
+The AIS is the department's view of your financial year. Before you file, compare it line by line with your own records:
+
+- Does the interest match your bank certificates?
+- Are all share and mutual fund sales listed?
+- Does the TDS in Form 26AS match Form 16 and the bank certificates?
+
+If something is wrong, submit feedback on the portal. If something is missing from your own records, add it to your return. Mismatches are a common reason for notices.
+
+## Which ITR form should you use?
+
+Broadly, for individuals:
+
+- **ITR-1 (Sahaj):** resident individuals with total income up to ₹50 lakh from salary or pension, one house property and other sources such as interest. Not for business income, most capital gains or foreign assets.
+- **ITR-2:** individuals without business or professional income who have capital gains, more than one house property, foreign assets or income above ₹50 lakh.
+- **ITR-3:** individuals with income from business or profession, including freelancers who keep regular accounts.
+- **ITR-4 (Sugam):** residents opting for presumptive taxation under 44AD, 44ADA or 44AE, generally with total income up to ₹50 lakh.
+
+The eligibility details are revised from time to time, so the portal's guidance for the current year is the final word. Filing the wrong form can make the return defective.
+
+## Key dates and late fees
+
+- **Usual due date:** 31 July after the end of the financial year, for individuals who do not need a tax audit.
+- **Belated or revised return:** generally by 31 December.
+- **Late fee for a belated return:** ₹1,000 if total income is up to ₹5 lakh, otherwise ₹5,000.
+- **Verification:** within 30 days of filing.
+
+If you owe tax beyond TDS and advance tax, interest also applies, so filing early is cheaper.
+
+## Step-by-step filing
+
+1. **Run the numbers first.** Use the [Income Tax Calculator](https://biscsindia.com/tools/income-tax-calculator/) to compare the old and new regimes with your actual figures. Under the FY 2025-26 rules, the new regime gives a ₹75,000 standard deduction and nil tax up to ₹12 lakh of taxable income after the 87A rebate.
+2. **Log in to incometax.gov.in** and choose to file the return for the right year.
+3. **Pick your form** and check the pre-filled data against your documents.
+4. **Add missing income** such as savings interest, which is often left out.
+5. **Claim deductions** you have proof for, if you choose the old regime.
+6. **Pay any balance** as self-assessment tax through e-Pay Tax, then add the challan details.
+7. **Submit and e-verify** using Aadhaar OTP, net banking or another listed method.
+8. **Download the acknowledgement** and keep it with your documents.
+
+## Tips for handling the PDFs
+
+Tax documents arrive as a mix of password-protected PDFs, scans and spreadsheets. A few simple habits help:
+
+- **Form 16 passwords.** Form 16 generated through TRACES is commonly protected with your PAN in capitals plus your date of birth, but employers can use other formats. Check HR's email. AIS downloads have their own password format shown on the portal.
+- **Read numbers quickly.** If you want to copy figures out of a long Form 16 or statement, [PDF to Text](https://biscsindia.com/tools/pdf-to-text/) extracts the text so you can search it.
+- **Combine documents.** Put Form 16, interest certificates and investment proofs into one file per category with [Merge PDF](https://biscsindia.com/tools/merge-pdf/). This also makes it easier to share with a chartered accountant.
+- **Reduce file size.** If a portal or email has a size limit, use [Compress PDF](https://biscsindia.com/tools/compress-pdf/).
+- **Digitise paper.** Scan old receipts or donation slips with [Scan to PDF](https://biscsindia.com/tools/scan-to-pdf/).
+- **Capital gains spreadsheets.** Broker reports often come in Excel; the [Excel and CSV Converter](https://biscsindia.com/tools/excel-csv-converter/) helps you reshape them.
+
+Most of the PDF tools on BISCS India work in your browser, which is reassuring when the files contain your PAN and salary.
+
+## Common mistakes to avoid
+
+1. **Ignoring savings and FD interest** because the bank already deducted TDS.
+2. **Forgetting to e-verify**, which leaves the return incomplete.
+3. **Choosing a regime without comparing** both with real numbers.
+4. **Wrong bank details**, which delay refunds.
+5. **Not reporting mutual fund or share sales** that appear in the AIS.
+
+After filing, keep the documents for several years in case you receive a query. This checklist is general guidance and not tax advice. If you have foreign income, large capital gains or business accounts, consider getting help from a chartered accountant.
+
+Q: What is the last date to file ITR for individuals?
+A: For individuals who do not need a tax audit, the usual due date is 31 July after the end of the financial year. The government sometimes extends it by notification. Always confirm the date for the current year on incometax.gov.in rather than relying on last year's deadline.
+
+Q: Can I still file after 31 July?
+A: Yes. A belated return can generally be filed by 31 December, with a late fee of ₹1,000 if total income is up to ₹5 lakh and ₹5,000 otherwise. You may also pay interest on any unpaid tax, and some benefits, such as carrying forward certain losses, can be lost. Filing on time is cheaper and simpler.
+
+Q: What is the password for the Form 16 PDF?
+A: Form 16 issued through the TRACES system is commonly protected with your PAN in capitals followed by your date of birth, but employers can use other formats. Check the covering email from HR. AIS and other portal downloads use their own formats, which the portal explains on the download page.
+
+Q: What if my AIS shows income I did not receive?
+A: Compare it carefully with your own records first. If an entry is wrong or duplicated, you can submit feedback on the AIS through the e-filing portal. Do not simply ignore a mismatch, because the department compares your return with the AIS and may send a notice if income appears to be missing.
+
+Q: Is filing complete once I submit the return?
+A: No. A return is treated as filed only after you verify it, usually within 30 days of uploading. E-verification by Aadhaar OTP, net banking or a pre-validated bank account is quickest. If you miss the window, the return can be treated as not filed, which may bring late fees.
+
+## Tax-Saving Checklist Before 31 March: Investments, Proofs and Regime Choice
+
+URL: https://biscsindia.com/blog/tax-saving-checklist-before-31-march/
+Tool: Income Tax Calculator (https://biscsindia.com/tools/income-tax-calculator/)
+
+Quick answer: Before 31 March, first decide whether the old or new regime suits you, because most deductions only help under the old regime. If the old regime wins, complete your 80C, 80D and NPS 80CCD(1B) investments and submit rent receipts and other proofs to your employer by its deadline, usually in January or February. Anything you miss can often still be claimed in your return, but only if the payment was made by 31 March.
+
+The last quarter of the financial year is when most salaried people in India think about tax. HR sends a reminder to submit investment proofs, the payslip shows a larger TDS figure than expected, and there is a rush to buy a policy or top up PPF before 31 March. A little order makes this much calmer. This checklist walks through the decisions in the sequence that actually matters.
+
+One note on the law before we start. The Income-tax Act, 2025 took effect on 1 April 2026. It replaces "previous year" and "assessment year" with a single "tax year" and renumbers the sections, while keeping the main deductions. This guide uses the familiar section numbers from the 1961 Act (as most people still know them), such as 80C and 80D. Dates and limits can change by notification or Budget, so confirm the current year's figures on incometax.gov.in before you act.
+
+## Step 1: Decide your regime before you invest
+
+Everything else depends on this. Under the new regime, most deductions are not available: no 80C, no 80D, no HRA exemption and no 80CCD(1B). Under the FY 2025-26 rules used by our calculator, the new regime gives a ₹75,000 standard deduction, and the Section 87A rebate makes tax nil when taxable income is up to ₹12 lakh. The old regime has higher rates and a ₹50,000 standard deduction, but lets you subtract your deductions.
+
+So the question is simple: are your real, provable deductions large enough to make the old regime cheaper? Open the [Income Tax Calculator](https://biscsindia.com/tools/income-tax-calculator/), enter your salary, other income and the deductions you will genuinely claim, and see which regime wins and by how much.
+
+A rough rule of thumb: if your salary is around ₹12–13 lakh or less and you have only ordinary deductions, the new regime usually wins. If you pay substantial rent in a big city, have a home loan and already use your 80C limit through PF, the old regime may come out ahead. Do not guess. Run your own numbers.
+
+If you are not sure what your take-home will look like under each option, the [CTC to In-hand Calculator](https://biscsindia.com/tools/ctc-to-inhand-calculator/) helps you see the monthly effect.
+
+## Step 2: Count what you have already done
+
+Before buying anything new, add up what already counts. Many people overshoot 80C without realising it.
+
+| Item | Section (1961 numbering) | Limit | Already counting? |
+|---|---|---|---|
+| Employee PF contribution | 80C | ₹1.5 lakh combined | Yes, deducted from salary |
+| Home loan principal | 80C | Within ₹1.5 lakh | Check your loan statement |
+| Children's tuition fees | 80C | Within ₹1.5 lakh | Check school receipts |
+| Life insurance premium | 80C | Within ₹1.5 lakh | Check policy |
+| Health insurance | 80D | ₹25,000 self and family; higher for senior citizens; separate limit for parents | Check premium receipt |
+| Own NPS contribution | 80CCD(1B) | Extra ₹50,000 | Only if you contributed |
+| Home loan interest (self-occupied) | 24(b) | ₹2 lakh | Check loan certificate |
+
+Your payslip or the [Salary Slip Generator](https://biscsindia.com/tools/salary-slip-generator/) layout makes the PF figure easy to find. Multiply your monthly employee PF by 12. If that is already ₹1 lakh, you only need ₹50,000 more to fill 80C.
+
+## Step 3: Fill the gaps sensibly
+
+If the old regime is right for you and there is room left, pick investments that suit your goals, not just the deadline.
+
+- **PPF:** safe, long term, and contributions count under 80C. Check how a deposit grows with the [PPF Calculator](https://biscsindia.com/tools/ppf-calculator/). Deposits must reach the account by 31 March to count for the year.
+- **ELSS mutual funds:** count under 80C with a three-year lock-in. If you started a monthly SIP earlier, you may already be close to your limit. The [SIP Calculator](https://biscsindia.com/tools/sip-calculator/) shows what a monthly amount builds over time.
+- **Five-year tax-saving FD:** counts under 80C, with interest that is taxable each year. Compare returns with the [FD Calculator](https://biscsindia.com/tools/fd-calculator/).
+- **NPS Tier I:** a voluntary contribution of up to ₹50,000 gives the extra 80CCD(1B) deduction, but the money is locked until retirement with rules on withdrawal. Consider that carefully.
+- **Health insurance:** if you do not have cover, buying it for yourself and your parents is useful in its own right, and the premium counts under 80D.
+
+Avoid the classic March mistake of buying a long-term insurance policy only to save tax. A policy with a low return and a long premium commitment can cost you more over the years than the tax it saves this year.
+
+## Step 4: Get your HRA paperwork right
+
+If you live in rented accommodation and receive HRA, the exemption can be the single biggest saving under the old regime. It is the lowest of three amounts: actual HRA received, rent paid minus 10% of basic plus DA, and 50% of basic plus DA in Delhi, Mumbai, Kolkata or Chennai (40% elsewhere). Work it out with the [HRA Exemption Calculator](https://biscsindia.com/tools/hra-calculator/).
+
+Your employer will want proof:
+
+1. **Rent receipts** for each month, signed by the landlord. The [Rent Receipt Generator](https://biscsindia.com/tools/rent-receipt-generator/) creates a clean set for the whole year in a few minutes.
+2. **Rent agreement**, if your employer asks for it.
+3. **Landlord's PAN**, usually required when annual rent exceeds ₹1 lakh. You can check the format with the [PAN and IFSC Validator](https://biscsindia.com/tools/pan-ifsc-validator/) before you submit.
+4. **Bank transfer records**, which are the best evidence that rent was actually paid.
+
+## Step 5: Submit proofs to your employer on time
+
+Most employers open a proof submission window in January or February, separate from the declaration you made at the start of the year. Missing it does not cost you the deduction, but your employer will deduct higher TDS from the remaining salaries, which can squeeze your February and March pay.
+
+Keep the upload tidy:
+
+- Scan paper receipts with [Scan to PDF](https://biscsindia.com/tools/scan-to-pdf/) rather than sending phone photos.
+- Combine related documents, such as twelve rent receipts or several premium receipts, using [Merge PDF](https://biscsindia.com/tools/merge-pdf/).
+- If the HR portal has a file size limit, shrink files with [Compress PDF](https://biscsindia.com/tools/compress-pdf/).
+- Name files clearly, for example "80C-PPF-statement.pdf" and "HRA-rent-receipts.pdf".
+
+## Step 6: Remember the real deadline is 31 March
+
+The employer deadline is for TDS. The legal deadline for most deductions is the payment date: the money must leave your account by 31 March. Online transfers made late on 31 March may be credited only the next working day, so do not leave it to the last evening. Banks and fund houses can also have earlier cut-off times.
+
+If you made a qualifying payment but missed your employer's window, keep the proof. You can claim it when filing your return and get the excess TDS refunded.
+
+## A quick last-week checklist
+
+- Regime decided, with numbers from the calculator.
+- 80C total, including PF, checked against ₹1.5 lakh.
+- Health insurance premium paid and receipt saved.
+- NPS contribution made, if you chose to.
+- Rent receipts, agreement and landlord's PAN ready.
+- All proofs scanned, merged and submitted.
+- Copies kept in one folder for return filing in the summer.
+
+These figures are estimates for planning and are not tax advice. For anything unusual, such as income from a business, capital gains or a property you let out, speak to a chartered accountant.
+
+Q: Do I need to make tax-saving investments if I choose the new regime?
+A: Usually not for tax purposes. The new regime does not allow most deductions such as 80C, 80D and HRA, so investing only to save tax makes little sense there. Under the FY 2025-26 rules, the 87A rebate makes tax nil up to ₹12 lakh of taxable income, which already covers many salaried people. Invest for your goals, not for a deduction you cannot claim.
+
+Q: What happens if I miss my employer's proof submission deadline?
+A: Your employer will usually ignore the unproven deductions and deduct extra TDS from your last few salaries. You do not lose the deduction itself. As long as the payment was made within the financial year, you can claim it in your income tax return and get any excess TDS back as a refund.
+
+Q: Is the ₹50,000 NPS deduction part of the ₹1.5 lakh 80C limit?
+A: No. Section 80CCD(1B), as most people still know it, gives an additional deduction of up to ₹50,000 for your own NPS contributions, over and above the ₹1.5 lakh limit under 80C. It is available only under the old regime. Employer contributions to NPS are treated separately.
+
+Q: When does my employer need my landlord's PAN for HRA?
+A: Employers typically ask for the landlord's PAN when the rent you pay is more than ₹1 lakh in the year. Below that, rent receipts and a rent agreement are usually enough. Paying rent by bank transfer gives you a clean record if the claim is ever questioned.
+
+Q: Has the new Income-tax Act changed the deductions?
+A: The Income-tax Act, 2025 took effect on 1 April 2026. It uses the term tax year and renumbers sections, but keeps the main deductions such as those for life insurance, PPF, health insurance and NPS. Limits can still change through the Budget, so confirm the current year's figures on incometax.gov.in.
+
 ## Add Background Music to a Video: Mix or Replace Audio
 
 URL: https://biscsindia.com/blog/add-background-music-to-video-mix-replace-audio/

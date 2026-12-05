@@ -218,7 +218,7 @@ Contact: info@biscsindia.com. Free to use, no sign-up. Guides explain how each t
 
 ## Optional
 
-- [All guides](https://biscsindia.com/blog/): 173 how-to articles
+- [All guides](https://biscsindia.com/blog/): 179 how-to articles
 - [About](https://biscsindia.com/about/)
 - [Privacy Policy](https://biscsindia.com/privacy/)
 - [Full guide text for AI assistants](https://biscsindia.com/llms-full.txt)

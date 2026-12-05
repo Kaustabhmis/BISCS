@@ -593,9 +593,25 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-va
 .toc ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
 .toc a { color: var(--text-2); }
 .toc a:hover { color: var(--brand); }
-.share { display: flex; flex-wrap: wrap; gap: 6px; }
-.share a { font-size: .82rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); color: var(--text-2); }
-.share a:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+.share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.share-label { font-size: .82rem; font-weight: 700; color: var(--text-2); margin-right: 2px; }
+.share-btn { --s: var(--brand); display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--s); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
+.share-btn .icon { width: 17px; height: 17px; }
+.share-btn:hover, .share-btn:focus-visible { background: var(--s); border-color: var(--s); color: #fff; text-decoration: none; }
+.share-btn .share-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.share-native { --s: var(--brand); background: var(--brand); border-color: var(--brand); color: #fff; padding: 0 12px; }
+.share-btn[hidden] { display: none; }
+@media (max-width: 719px) {
+  .share-bar.has-native .share-btn[href]:not([href^="https://wa.me"]) { display: none; }
+  .share-bar { gap: 8px; }
+  .share-btn { height: 40px; min-width: 40px; }
+}
+.share-btn.copied { --s: var(--ok); background: var(--ok); border-color: var(--ok); color: #fff; }
+.article-main > .share-bar { padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 24px 0 8px; }
+[data-theme="dark"] .share-btn[style*="#111111"] { --s: #e5e7eb !important; }
+.season-badge { align-self: flex-start; width: fit-content; display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 700; color: var(--brand); background: var(--brand-soft, rgba(99,102,241,.12)); padding: 3px 9px; border-radius: 999px; }
+.season-badge .icon { width: 13px; height: 13px; }
+.post-card.in-season { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset; }
 .quick-answer { border-radius: var(--radius); padding: 16px 18px; background: var(--brand-soft); border-left: 4px solid var(--brand); margin-bottom: 18px; }
 .quick-answer strong { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
 .quick-answer p { margin: 6px 0 0; color: var(--text); font-size: 1.02rem; line-height: 1.6; }

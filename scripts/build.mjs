@@ -102,6 +102,25 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const icon = (name, cls = '') =>
   `<svg class="icon ${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.sparkles}</svg>`;
 const cat = (id) => CATEGORIES.find((c) => c.id === id);
+
+/** Share row: native share sheet where the browser has one, popular apps, e-mail and copy link. */
+function shareBar(url, title, text, label = 'Share') {
+  const u = encodeURIComponent(url), t = encodeURIComponent(title), msg = encodeURIComponent(`${text} ${url}`);
+  const nets = [
+    ['WhatsApp', 'message-circle', '#25D366', `https://wa.me/?text=${msg}`],
+    ['Telegram', 'send', '#229ED9', `https://t.me/share/url?url=${u}&text=${encodeURIComponent(text)}`],
+    ['Facebook', 'facebook', '#1877F2', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ['X', 'twitter', '#111111', `https://twitter.com/intent/tweet?url=${u}&text=${encodeURIComponent(text)}`],
+    ['LinkedIn', 'linkedin', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ['Email', 'mail', '#64748B', `mailto:?subject=${t}&body=${msg}`]
+  ];
+  return `<div class="share-bar" data-share data-url="${esc(url)}" data-title="${esc(title)}" data-text="${esc(text)}">
+  <span class="share-label">${esc(label)}</span>
+  <button class="share-btn share-native" type="button" data-share-native hidden>${icon('share-2')}<span>Share</span></button>
+  ${nets.map(([n, ic, col, href]) => `<a class="share-btn" style="--s:${col}" href="${esc(href)}"${n === 'Email' ? '' : ' target="_blank" rel="noopener nofollow"'} aria-label="Share on ${n}" title="Share on ${n}">${icon(ic)}<span class="share-name">${n}</span></a>`).join('')}
+  <button class="share-btn" type="button" data-share-copy aria-label="Copy link" title="Copy link">${icon('link')}<span class="share-name">Copy link</span></button>
+</div>`;
+}
 const toolsIn = (id) => TOOLS.filter((t) => t.cat === id);
 const fileFor = (t) => t.file || t.cat;
 
@@ -320,7 +339,7 @@ function buildHome() {
 ${ARTICLES.length ? `<section class="section" style="padding-top:0">
   <div class="container">
     <div class="section-head reveal"><div><h2>Latest guides</h2><p>Step-by-step help for getting the most out of every tool.</p></div><a class="btn btn-sm" href="blog/">All 100+ guides ${icon('arrow-right')}</a></div>
-    <div class="post-grid reveal">${ARTICLES.slice(0, 6).map((a) => articleCard(a, base)).join('')}</div>
+    <div class="post-grid reveal" data-season-grid>${[...SEASONAL.slice(0, 3), ...ARTICLES.filter((a) => !a.extra).slice(0, 6 - Math.min(3, SEASONAL.length))].map((a) => articleCard(a, base)).join('')}</div>
   </div>
 </section>` : ''}
 
@@ -474,6 +493,7 @@ function buildTool(t) {
       <div><h1>${esc(t.name)}</h1><p>${esc(t.desc)}</p></div>
     </div>
     <span class="privacy-pill">${icon('lock')} Runs in your browser. Nothing is uploaded.</span>
+    ${shareBar(`${SITE.url}/tools/${t.id}/`, `${t.name} | BISCS India`, `Free ${t.name}: works in your browser, no sign-up.`, 'Share this tool')}
   </div>
 </section>
 <div class="container">
@@ -496,6 +516,7 @@ ${t.id === 'file-converter' ? converterDirectory(base) : ''}
   <div class="container">
     <div class="quick-answer" role="note" aria-label="Quick answer"><strong>${icon('zap')} Quick answer</strong><p>${esc(answer)}</p></div>
     ${(() => { const g = guide; return g ? `<a class="guide-link" href="${base}blog/${g.slug}/">${icon('book-open-text')}<span>Read the complete guide: ${esc(g.title)}</span>${icon('arrow-right')}</a>` : ''; })()}
+    ${extrasFor(t.id).map((g) => `<a class="guide-link" href="${base}blog/${g.slug}/">${icon('calendar-clock')}<span>Seasonal guide: ${esc(g.title)}</span>${icon('arrow-right')}</a>`).join('')}
     <div class="split">
       <div>
         <h2>How to use ${esc(t.name)}</h2>
@@ -762,19 +783,26 @@ function loadArticles() {
     out.push({ ...meta, file: f, toolObj: tool, cat: tool.cat, md, html, toc, words, mins: Math.max(1, Math.round(words / 220)),
       date: meta.date || SITE.published, updated: meta.updated || meta.date || SITE.published });
   }
+  // Newest first; articles from the same day keep file order.
+  out.sort((x, y) => y.date.localeCompare(x.date));
   const slugs = {};
   out.forEach((a) => { if (slugs[a.slug]) problems.push(`duplicate slug ${a.slug} (${slugs[a.slug]}, ${a.file})`); slugs[a.slug] = a.file; });
   if (problems.length) { console.error('Blog problems:\n  ' + problems.join('\n  ')); process.exitCode = 1; }
   return out;
 }
 const ARTICLES = loadArticles();
-const articleFor = (toolId) => ARTICLES.find((a) => a.tool === toolId);
+// The main guide for a tool; seasonal "extra" articles also name a tool but never replace its guide.
+const articleFor = (toolId) => ARTICLES.find((a) => a.tool === toolId && !a.extra);
+const extrasFor = (toolId) => ARTICLES.filter((a) => a.tool === toolId && a.extra);
+const SEASONAL = ARTICLES.filter((a) => a.extra && Array.isArray(a.months));
 const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function articleCard(a, base) {
   const c = cat(a.cat);
-  return `<a class="post-card" href="${base}blog/${a.slug}/" data-cat="${a.cat}" style="--c:${c.color}">
-  <span class="post-cat"><span class="dot" style="background:${c.color}"></span>${esc(c.short)}</span>
+  const months = Array.isArray(a.months) ? ` data-months="${a.months.join(',')}"` : '';
+  return `<a class="post-card" href="${base}blog/${a.slug}/" data-cat="${a.cat}"${months} style="--c:${c.color}">
+  <span class="post-cat"><span class="dot" style="background:${c.color}"></span>${esc(c.short)}</span>${a.season ? `
+  <span class="season-badge">${icon('calendar-clock')}<span> ${esc(a.season)}</span></span>` : ''}
   <h3>${esc(a.title)}</h3>
   <p>${esc(a.description)}</p>
   <span class="post-meta">${icon('clock')} ${a.mins} min read</span>
@@ -796,12 +824,15 @@ function buildBlogIndex() {
 </section>
 <section class="section" style="padding-top:20px">
   <div class="container">
+    ${SEASONAL.length ? `<div class="section-head"><div><h2>${icon('calendar-clock')} Seasonal guides &amp; deadlines</h2><p>Tax, GST, exam-form and admission checklists, timed for when you need them. Guides for this month come first.</p></div></div>
+    <div class="post-grid" data-season-grid style="margin-bottom:36px">${SEASONAL.map((a) => articleCard(a, base)).join('\n')}</div>
+    <h2 style="margin-bottom:12px">All tool guides</h2>` : ''}
     <div class="chips" role="toolbar" aria-label="Filter guides by category" style="margin-bottom:18px">
       <button class="chip" type="button" data-post-chip="all" aria-pressed="true">All</button>
       ${cats.map((c) => `<button class="chip" type="button" data-post-chip="${c.id}" aria-pressed="false"><span class="dot" style="background:${c.color}"></span>${esc(c.short)}</button>`).join('')}
     </div>
-    <h2 class="sr-only">All guides</h2>
-    <div class="post-grid" data-post-grid>${ARTICLES.map((a) => articleCard(a, base)).join('\n')}</div>
+    ${SEASONAL.length ? '' : '<h2 class="sr-only">All guides</h2>'}
+    <div class="post-grid" data-post-grid>${ARTICLES.filter((a) => !a.extra).map((a) => articleCard(a, base)).join('\n')}</div>
     <p class="muted small" style="margin-top:24px">${icon('rss')} Subscribe with the <a href="${base}blog/feed.xml">RSS feed</a>.</p>
   </div>
 </section>
@@ -846,6 +877,7 @@ function buildArticle(a) {
       <span>${icon('calendar')} <time datetime="${a.updated}">Updated ${fmtDate(a.updated)}</time></span>
       <span>${icon('clock')} ${a.mins} min read</span>
     </div>
+    ${shareBar(url, a.title, a.title + ':', 'Share this guide')}
   </header>
   <div class="article-layout">
     <div class="article-main">
@@ -864,16 +896,12 @@ function buildArticle(a) {
         <div><strong>Try it now, free</strong><p>${esc(t.name)} runs in your browser. Nothing is uploaded and there is no sign-up.</p></div>
         <a class="btn btn-primary" href="${base}tools/${t.id}/">Open the tool ${icon('arrow-right')}</a>
       </div>
+      ${shareBar(url, a.title, a.title + ':', 'Found this useful? Share it')}
       <p class="muted small article-note">Written by the BISCS India team, Kolkata. We build and maintain the free tools on this site and update guides when tools or rules change. Spotted something out of date? <a href="${base}contact/">Tell us</a>.</p>
     </div>
     <div class="article-side">
       ${a.toc.length > 2 ? `<nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol>${a.toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('')}${a.faq && a.faq.length ? '<li><a href="#faq">FAQ</a></li>' : ''}</ol></nav>` : ''}
-      <div class="card"><h2>Share</h2><div class="share">
-        <a href="https://wa.me/?text=${encodeURIComponent(a.title + ' ' + url)}" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&amp;text=${encodeURIComponent(a.title)}" target="_blank" rel="noopener">X</a>
-      </div></div>
+
     </div>
   </div>
   ${related.length ? `<section class="section" style="padding-bottom:0"><h2>More ${esc(c.short)} guides</h2><div class="post-grid" style="margin-top:12px">${related.map((r) => articleCard(r, base)).join('')}</div></section>` : ''}

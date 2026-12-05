@@ -700,6 +700,48 @@
     BT.$$('[data-search-open]').forEach(function (b) { b.addEventListener('click', function () { open(); }); });
   }
 
+  /** Share rows: native share sheet when available, copy link with a fallback. */
+  function initShare() {
+    BT.$$('[data-share]').forEach(function (bar) {
+      var url = bar.getAttribute('data-url'), title = bar.getAttribute('data-title'), text = bar.getAttribute('data-text');
+      var nat = BT.$('[data-share-native]', bar);
+      if (nat && navigator.share) {
+        nat.hidden = false;
+        bar.classList.add('has-native');
+        nat.addEventListener('click', function () {
+          navigator.share({ title: title, text: text, url: url }).catch(function () {});
+        });
+      }
+      var cp = BT.$('[data-share-copy]', bar);
+      if (cp) cp.addEventListener('click', function () {
+        function done() {
+          cp.classList.add('copied'); BT.toast('Link copied', 'ok');
+          setTimeout(function () { cp.classList.remove('copied'); }, 1600);
+        }
+        function fallback() {
+          var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Copy this link:', url); }
+          ta.remove();
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
+        else fallback();
+      });
+    });
+  }
+
+  /** Blog: mark seasonal guides that are relevant this month and move them to the front. */
+  function initSeason() {
+    var m = new Date().getMonth() + 1;
+    BT.$$('[data-months]').forEach(function (el) {
+      var months = el.getAttribute('data-months').split(',').map(Number);
+      if (months.indexOf(m) < 0) return;
+      el.classList.add('in-season');
+      var b = BT.$('.season-badge', el); if (b) b.lastChild.textContent = ' Relevant now';
+      if (el.parentNode && el.parentNode.hasAttribute('data-season-grid')) el.parentNode.insertBefore(el, el.parentNode.firstChild);
+    });
+  }
+
   /** Home/category page: live filter of the pre-rendered grid. */
   function initDirectory() {
     var grid = BT.$('[data-tool-grid]');
@@ -899,6 +941,8 @@
     initMenu();
     initSearch();
     initDirectory();
+    initShare();
+    initSeason();
     initTilt();
     initReveal();
     initTool();
