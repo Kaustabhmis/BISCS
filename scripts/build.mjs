@@ -36,7 +36,7 @@ const SITE = {
   // How the number of tools is shown to visitors (keeps working as tools are added).
   toolsLabel: '100+',
   // Last significant update of tool/category pages (sitemap <lastmod>). Bump when tools change.
-  updated: '2026-11-04',
+  updated: '2026-12-07',
   // IndexNow key (Bing, Yandex, Seznam…): served as /<key>.txt so search engines can verify pings.
   indexNowKey: 'a6d492ae7ff0369fd61ebfae366f2200',
   /*
@@ -671,7 +671,10 @@ ${CATEGORIES.map((c) => `<h2><a href="../category/${c.id}/">${esc(c.name)}</a></
 <h2>Information we collect</h2>
 <p>Like most websites, our hosting provider may log standard technical information such as IP address, browser type and pages visited, for security and performance. We may use privacy-respecting analytics to understand which tools are popular.</p>
 <h2>Cookies and advertising</h2>
-<p>We may show advertisements served by third parties such as Google AdSense. These vendors may use cookies to serve ads based on your prior visits to this and other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
+<p>We use Google AdSense to show advertisements, which keeps our tools free. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and other websites.</p>
+<p>Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet. Learn how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.</p>
+<p>You can opt out of personalised advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors’ use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>. If you opt out, you will still see ads, but they will be less relevant to you.</p>
+<p>Visitors from the European Economic Area, the United Kingdom and Switzerland are shown a consent message before personalised ads are used, as required by Google’s EU user consent policy. You can block or delete cookies in your browser settings at any time; the tools keep working without them.</p>
 <h2>Local storage</h2>
 <p>We store small preferences, such as your light or dark theme choice, in your browser’s local storage. You can clear them at any time in your browser settings.</p>
 <h2>Third-party services</h2>
