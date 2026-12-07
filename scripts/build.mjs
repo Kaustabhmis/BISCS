@@ -579,7 +579,7 @@ function buildPage(slug, title, description, html, opts = {}) {
 }
 
 function buildStaticPages() {
-  const updated = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const updated = fmtDate(SITE.updated); // fixed date, so rebuilding doesn't make policies look freshly changed
   buildPage('about', 'About Us', `About ${SITE.name}, a Kolkata team building ${SITE.toolsLabel} free, private browser-based tools and guides for PDFs, GST, images, video and SEO.`, `
 <p>${SITE.name} is a Kolkata-based team that builds simple, fast and private tools for everyday work. The site offers ${SITE.toolsLabel} free tools covering PDFs, GST and income tax, images and AI photo editing, video, office documents, design, and SEO, GEO and AEO, made with Indian users in mind.</p>
 <h2>Why we built it</h2>
